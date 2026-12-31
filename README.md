@@ -1,41 +1,69 @@
-**Evaluation OptimESM_TipESM-TIPMIP simulations**
+# Ocean transports calculations using python package Straitflux
 
-Model Outputs available on cineca-hpc (Dec 2025) and DKRZ-Levante (2026)
+## Summary
 
-**Models**
+We computed volume transports across sections using the straitflux python package for analyzing CMIP type model outputs (https://github.com/susannawinkelbauer/StraitFlux).
+Total freshwater transprot is calculated by separating and summing liquid (salt) and solid (ice)
 
-ACCESS-ESM1-5
 
-CESM2
+All straitflux calls for the fwtrans analysis are provided in the attached repository.
 
-CNRM-ESM2-1
 
-GDFL-ESM2M
+## TIPMIP Tier1 Simulations (Jones et al. 2026)
 
-GISS-E2-1-G-CC2 
+**Simulations**
 
-IPSL-CM6-ESMCO2 
+    piControl
+    esm-up2p0
+    esm-up2p0-gwl2p0
+    esm-up2p0-gwl4p0
+    esm-up2p0-gwl2p0-50y-dn2p0
+    esm-up2p0-gwl4p0-50y-dn2p0
 
-IPSL-CM6-ESMCO2  
+**Analysed models**
 
-NorESM2-L 
+    ACCESS-ESM1-5
+    CESM2
+    CNRM-ESM2-1
+    GDFL-ESM2M
+    GISS-E2-1-G-CC2 
+    IPSL-CM6-ESMCO2  
+    NorESM2-L 
+    EC-ECEearth2-ESM-1   
+    UKESM 
+    MIROC-ES2L
 
-EC-ECEearth2-ESM-1   
 
-UKESM 
+## Procedure (example)
 
-MIROC-ES2L
+To compute volume flux through a given section for a given year:
 
-**Simulation naming**
+    ../bin/cdftransport -u Hist_1m_18510101_18511231_opa_grid_U_3D.nc -v Hist_1m_18510101_18511231_opa_grid_V_3D.nc -noheat <section.dat
 
-piControl
+The requirements
+ 
+    thkcello: 3d tmask, umask and vmask  
+    section.dat: contains a list of section coordinates [imin, imax, jmin, jmax] for the computation of the volume transports
 
-esm-up2p0
+For help, check
 
-esm-up2p0-gwl2p0
+    https://github.com/susannawinkelbauer/StraitFlux
 
-esm-up2p0-gwl4p0
+## Miscellaneous
 
-esm-up2p0-gwl2p0-50y-dn2p0
+To get all months, you must loop cdftransport over all timesteps in a file
 
-esm-up2p0-gwl4p0-50y-dn2p0
+    ##cdftransport -time i
+
+Compute vtrp_dep as the sum of ptrp_dep and ntrp_dep
+
+    ##cdo   aexpr,'vtrp_dep=ptrp_dep+mtrp_dep'    tmp/1851_ATL_LAB_West_transports.nc   tmp/1851_ATL_LAB_West_transports_fixed.nc
+
+
+
+
+
+
+
+
+
