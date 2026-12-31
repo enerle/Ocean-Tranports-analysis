@@ -1,4 +1,4 @@
-# Ocean transports calculations using python package Straitflux
+# Ocean transports calculations
 
 ## Summary
 
