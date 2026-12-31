@@ -5,17 +5,10 @@
 Volume transport across the Fram and Davis Straits were calculated with Straitflux python library (https://github.com/susannawinkelbauer/StraitFlux/). The exact command-line calls, including section definitions, and post-processing scripts used to derive freshwater transports from salt and volume transports, are provided in a publicly available in this repository. This information is sufficient to reproduce the analysis presented in this study.
 
 **Analysed models**
-
-    ACCESS-ESM1-5
-    CESM2
-    CNRM-ESM2-1
-    GDFL-ESM2M
-    GISS-E2-1-G-CC2 
-    IPSL-CM6-ESMCO2  
-    NorESM2-L 
-    EC-ECEearth2-ESM-1   
-    UKESM 
-    MIROC-ES2L
+        
+        ACCESS-ESM1-5  EC-Earth3-ESM-1  IPSL-CM6-ESMCO2  NorESM2-LM   
+        CESM2          GFDL-ESM2M       MIROC-ES2L       UKESM1-2-LL  
+        CNRM-ESM2-1    GISS-E2-1-G-CC2  MPI-ESM1-2-LR
     
 ## Analysed TIPMIP Tier1 Simulations (following Jones et al. 2026)
 
@@ -31,14 +24,22 @@ Volume transport across the Fram and Davis Straits were calculated with Straitfl
 
 ## Procedure (example)
 
-To compute volume flux through a given section for a given year:
+To compute salt and ice transports through a given section (ie. Fram Strait):
 
-    ...
+    transs = master.transports('salt','Fram',model,tt1,tt2,uo,vo,thetao,thkcello,file_s=so,path_save=path,path_indices=path,path_mesh=path)
+    transi = master.transports('ice','Fram',model,tt1,tt2,siu,siv,thetao,thkcello,file_sic=siconc,file_sit=sictick,path_save=path,path_indices=path,path_mesh=path)
 
-The requirements
+
+The requirements of Straitflux command line:
  
-    thkcello or alternatively the 3d tmask, umask and vmask for each model
-    section definition: Fram and Davis Straits
+    Zonal and meriodnal velocities (uo,vo)
+    Salinity (so) for salt transport calculation
+    Tempertature (thetao) for grid cell infomation used by Straitflux
+    Sea ice velocities (siu,siv)
+    Sea ice thickness (sictick)
+    Sea ice concentration (siconc)
+    grid cell information (thkcello or alternatively the 3d tmask, umask and vmask for each model)
+    Section definitions for Fram and Davis Straits (provided by Straitflux or manually included)
 
 For help, check
 
@@ -46,13 +47,14 @@ For help, check
 
 ## Miscellaneous
 
-To get all months, you must loop cdftransport over all timesteps in a file
+Data location: 
+        
+        /nobackup/accmls1/proj/optimesm/sm_renna/Data/TIPMIP/dkrz 
+        
+Codes:
 
-    ...
+        /nobackup/accmls1/proj/rossby/users/sm_renna/OptimESM/StraitFlux
 
-Compute vtrp_dep as the sum of ptrp_dep and ntrp_dep
-
-    ...
 
 
 
