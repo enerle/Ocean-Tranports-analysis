@@ -1,2 +1,3 @@
-Here are provided all the codes where Fram and Davis strait freshwater transports are calculated using Straitlux command..
-There is a code per each analysed model
+Here are all the codes used to calculate freshwater transports through the Fram and Davis Straits using the Straitlux command. 
+Each analysed model has its own corresponding code.
+Additionally there is a postprocessing code to concatenate and generate final timeseries.
