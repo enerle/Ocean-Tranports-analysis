@@ -10,16 +10,16 @@ Volume transport across the Fram and Davis Straits were calculated with Straitfl
         CESM2          GFDL-ESM2M       MIROC-ES2L       UKESM1-2-LL  
         CNRM-ESM2-1    GISS-E2-1-G-CC2  MPI-ESM1-2-LR
     
-## Analysed TIPMIP Tier1 Simulations (following Jones et al. 2026)
+## Analysed TIPMIP ESM Tier1 experiments (following Jones et al. 2026)
 
 **Simulations**
 
-    piControl:  pre-industrial control
-    esm-up2p0:  rampup
-    esm-up2p0-gwl2p0: zero emission sim. at global warming level at 2oC
-    esm-up2p0-gwl4p0
-    esm-up2p0-gwl2p0-50y-dn2p0: rampdown
-    esm-up2p0-gwl4p0-50y-dn2p0
+       esm-piControl (PI-ctrl): Emission driven pre-industrial control run with freely evolving atmospheric CO2
+       esm-up2p0 (rampup): Ramp up with constant CO2 emissions, 2°C / 100 years
+       esm-up2p0-gwl2p0 (ZE2): Zero CO2- emission run starting at GWL=2°C
+       esm-up2p0-gwl4p0 (ZE4): Zero CO2- emission run starting at GWL=42°C
+       esm-up2p0-gwl2p0-50y-dn2p0 (rampdown2): Ramp down simulation from year 50 of ZE2 with minus the CO2 emissions of the ramp up.
+       esm-up2p0-gwl4p0-50y-dn2p0 (rampdown4): Ramp down simulation from year 50 of ZE4 with minus the CO2 emissions of the ramp up.
 
 
 ## Procedure (example)
